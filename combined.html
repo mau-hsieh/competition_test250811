@@ -1,0 +1,4436 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025 AI 人工智慧競賽 - 探索未來科技</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>/* AI 競賽網站 - 深色科技風格 */
+
+/* 全域設定 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* 深色主題配色 */
+    --primary-dark: #0a0a0f;
+    --secondary-dark: #1a1a2e;
+    --accent-dark: #16213e;
+    --highlight: #00d4ff;
+    --highlight-secondary: #0066ff;
+    --gradient-primary: linear-gradient(135deg, #00d4ff, #0066ff);
+    --gradient-secondary: linear-gradient(135deg, #16213e, #1a1a2e);
+    --gradient-bg: linear-gradient(135deg, #0a0a0f, #1a1a2e);
+    
+    /* 文字顏色 */
+    --text-primary: #ffffff;
+    --text-secondary: #b8c5d1;
+    --text-muted: #8892b0;
+    --text-accent: #00d4ff;
+    
+    /* 功能色彩 */
+    --success: #00ff88;
+    --warning: #ffaa00;
+    --error: #ff4757;
+    --info: #00d4ff;
+    
+    /* 邊框與陰影 */
+    --border-light: #2d3748;
+    --border-accent: #00d4ff;
+    --shadow-dark: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 20px rgba(0, 212, 255, 0.3);
+    --shadow-hover: 0 15px 40px rgba(0, 212, 255, 0.2);
+    
+    /* 動畫 */
+    --transition-fast: all 0.2s ease;
+    --transition-normal: all 0.3s ease;
+    --transition-slow: all 0.5s ease;
+    
+    /* 邊角 */
+    --radius-small: 8px;
+    --radius-normal: 12px;
+    --radius-large: 20px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Microsoft JhengHei', sans-serif;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background: var(--primary-dark);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 導航列 */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #007bff !important; /* 強制藍色背景，不允許變白 */
+    box-shadow: 0 2px 20px rgba(0, 123, 255, 0.3);
+    z-index: 1000;
+    transition: var(--transition-normal);
+    border-bottom: 3px solid #0056b3; /* 深藍色底線強調 */
+    backdrop-filter: blur(10px); /* 增加模糊效果 */
+}
+
+/* 滾動時的導航樣式 */
+.navbar.scrolled {
+    background: #007bff !important; /* 滾動時也保持藍色，不變白 */
+    box-shadow: 0 4px 25px rgba(0, 123, 255, 0.4);
+    border-bottom: 3px solid #0056b3; /* 滾動時底線保持深藍 */
+    backdrop-filter: blur(15px);
+}
+
+/* 增加導航項目的分隔視覺效果 */
+.nav-menu li:not(:last-child) {
+    position: relative;
+}
+
+.nav-menu li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: -8px; /* 調整位置 */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 30px; /* 增加分隔線高度 */
+    background: rgba(255, 255, 255, 0.3); /* 淺白色分隔線配合藍色背景 */
+    border-radius: 1px;
+}
+
+.nav-container {
+    max-width: 1400px; /* 增加最大寬度提供更多空間 */
+    margin: 0 auto;
+    padding: 0 20px; /* 調整內邊距平衡空間使用 */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 90px; /* 大幅增加高度 */
+    position: relative; /* 讓 z-index 生效 */
+    z-index: 9999; /* 確保導覽列在最上層 */
+    
+}
+
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.6rem; /* 稍微調整logo字體大小 */
+    font-weight: 800; /* 更粗體 */
+    color: #ffffff; /* 白色文字配合藍色背景 */
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); /* 增加文字陰影 */
+    white-space: nowrap; /* 防止logo文字換行 */
+    flex-shrink: 0; /* 防止logo被壓縮 */
+}
+
+.nav-logo i {
+    margin-right: 15px; /* 增加圖示間距 */
+    font-size: 2.2rem; /* 增加圖示大小 */
+    font-size: 1.8rem;
+    color: #ffffff; /* 白色圖示配合藍色背景 */
+    background: none;
+    -webkit-background-clip: unset;
+    -webkit-text-fill-color: unset;
+    background-clip: unset;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 12px; /* 適度的項目間距 */
+    align-items: center; /* 垂直居中對齊 */
+    flex-wrap: nowrap; /* 防止換行 */
+    margin: 0;
+    padding: 0;
+    justify-content: flex-end; /* 右對齊導覽項目 */
+}
+
+.nav-menu li {
+    display: flex;
+    align-items: center;
+    white-space: nowrap; /* 防止項目文字換行 */
+    flex-shrink: 0; /* 防止項目被壓縮 */
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #ffffff; /* 白色文字配合藍色背景 */
+    font-weight: 700; /* 更粗體 */
+    font-size: 0.95rem; /* 稍微縮小字體避免跑版 */
+    transition: var(--transition-fast);
+    position: relative;
+    padding: 14px 18px; /* 優化內邊距 */
+    border-radius: 12px; /* 增加圓角 */
+    border: 2px solid rgba(255, 255, 255, 0.3); /* 淺色邊框 */
+    letter-spacing: 0.2px; /* 適度字母間距 */
+    text-transform: uppercase; /* 大寫字母更清楚 */
+    background: rgba(255, 255, 255, 0.1); /* 淺色半透明背景 */
+    margin: 0 2px; /* 減少外邊距優化空間 */
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15); /* 增加陰影 */
+    min-width: 90px; /* 調整最小寬度 */
+    max-width: 120px; /* 減少最大寬度避免跑版 */
+    text-align: center; /* 文字居中 */
+    white-space: nowrap; /* 防止文字換行 */
+    overflow: hidden; /* 隱藏溢出文字 */
+    text-overflow: ellipsis; /* 溢出時顯示省略號 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 50px; /* 固定高度 */
+    line-height: 1.2; /* 優化行高 */
+}
+
+.nav-menu a:hover {
+    color: #ffffff; /* 保持白色文字不變 */
+    background: rgba(255, 255, 255, 0.2); /* 稍微增加背景透明度 */
+    border-color: rgba(255, 255, 255, 0.5); /* 稍微增加邊框透明度 */
+    transform: translateY(-2px); /* 減少上移距離 */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* 簡化陰影效果 */
+}
+
+.nav-menu a:focus {
+    outline: 3px solid #ffc107; /* 黃色聚焦邊框 */
+    outline-offset: 2px;
+    color: #ffffff; /* 保持白色文字 */
+    background: rgba(255, 255, 255, 0.2); /* 保持一致的背景 */
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.nav-menu a.active {
+    color: #ffffff; /* 保持白色文字 */
+    background: rgba(255, 255, 255, 0.25); /* 稍微增加背景透明度以示區別 */
+    border-color: rgba(255, 255, 255, 0.6); /* 稍微增加邊框透明度 */
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25); /* 稍微加深陰影 */
+    font-weight: 800; /* 加粗字體以示當前頁面 */
+}
+
+.nav-menu a::after {
+    display: none; /* 移除底線效果 */
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 12px; /* 增加內邊距 */
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px; /* 增加圓角 */
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.hamburger span {
+    width: 30px; /* 增加寬度 */
+    height: 4px; /* 增加厚度 */
+    background: #ffffff; /* 白色漢堡選單線條配合藍色背景 */
+    margin: 4px 0; /* 增加間距 */
+    transition: var(--transition-fast);
+    border-radius: 2px;
+}
+
+/* 主視覺區域 */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background: var(--gradient-bg);
+    overflow: hidden;
+    padding-top: 90px; /* 配合新的導航高度 */
+}
+
+.neural-network-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(0, 102, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(22, 33, 62, 0.3) 0%, transparent 50%);
+    z-index: 1;
+}
+
+.hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content {
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid var(--border-accent);
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    color: var(--text-accent);
+    margin-bottom: 1.5rem;
+    font-family: 'Space Mono', monospace;
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    margin-bottom: 3rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-family: 'Space Mono', monospace;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: var(--radius-normal);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: var(--transition-normal);
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background: var(--gradient-primary);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-glow);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-accent);
+    border: 2px solid var(--border-accent);
+}
+
+.btn-secondary:hover {
+    background: var(--text-accent);
+    color: var(--primary-dark);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-light);
+}
+
+.btn-outline:hover {
+    background: var(--border-light);
+    color: var(--text-primary);
+}
+
+.btn-large {
+    padding: 18px 36px;
+    font-size: 1.1rem;
+}
+
+/* AI 動畫效果 */
+.hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.ai-animation {
+    width: 400px;
+    height: 400px;
+    position: relative;
+}
+
+.neural-node {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    box-shadow: var(--shadow-glow);
+    animation: pulse 2s infinite;
+}
+
+.neural-node:nth-child(1) { top: 20%; left: 20%; animation-delay: 0s; }
+.neural-node:nth-child(2) { top: 20%; right: 20%; animation-delay: 0.4s; }
+.neural-node:nth-child(3) { bottom: 20%; left: 20%; animation-delay: 0.8s; }
+.neural-node:nth-child(4) { bottom: 20%; right: 20%; animation-delay: 1.2s; }
+.neural-node:nth-child(5) { top: 50%; left: 50%; animation-delay: 1.6s; transform: translate(-50%, -50%); }
+
+.neural-connection {
+    position: absolute;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--text-accent), transparent);
+    animation: dataTransfer 3s infinite;
+}
+
+.neural-connection:nth-child(6) {
+    top: 25%;
+    left: 25%;
+    width: 50%;
+    transform: rotate(15deg);
+    animation-delay: 0s;
+}
+
+.neural-connection:nth-child(7) {
+    top: 55%;
+    left: 20%;
+    width: 60%;
+    transform: rotate(-20deg);
+    animation-delay: 1s;
+}
+
+.neural-connection:nth-child(8) {
+    top: 75%;
+    left: 25%;
+    width: 50%;
+    transform: rotate(25deg);
+    animation-delay: 2s;
+}
+
+.neural-connection:nth-child(9) {
+    top: 45%;
+    left: 30%;
+    width: 40%;
+    transform: rotate(-45deg);
+    animation-delay: 1.5s;
+}
+
+/* 區段標題 */
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    position: relative;
+    color: var(--text-primary);
+}
+
+.section-title i {
+    color: var(--text-accent);
+    margin-right: 12px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    width: 60px;
+    height: 3px;
+    background: var(--gradient-primary);
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+/* 海報區域 - 滿版設計 */
+.poster-section {
+    padding: 0;
+    background: var(--primary-color);
+}
+
+.poster-title-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem 2rem;
+    text-align: center;
+}
+
+.poster-fullwidth {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, 
+        rgba(0, 212, 255, 0.1) 0%, 
+        rgba(26, 26, 46, 0.3) 50%, 
+        rgba(0, 212, 255, 0.1) 100%);
+}
+
+.poster-placeholder {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.poster-placeholder:hover {
+    transform: scale(1.02);
+}
+
+.poster-image {
+    max-width: 90%;
+    max-height: 80vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 20px;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        0 0 40px rgba(0, 212, 255, 0.2),
+        inset 0 0 0 1px rgba(0, 212, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.poster-placeholder:hover .poster-image {
+    box-shadow: 
+        0 30px 80px rgba(0, 0, 0, 0.5),
+        0 0 60px rgba(0, 212, 255, 0.4),
+        inset 0 0 0 1px rgba(0, 212, 255, 0.3);
+}
+
+.poster-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 212, 255, 0.9);
+    color: var(--primary-color);
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    opacity: 0;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.poster-placeholder:hover .poster-overlay {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.poster-overlay i {
+    font-size: 1.2rem;
+}
+
+.poster-info h3 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.poster-info p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+.poster-highlights {
+    list-style: none;
+}
+
+.poster-highlights li {
+    padding: 0.5rem 0;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.poster-highlights i {
+    color: var(--text-accent);
+    width: 20px;
+}
+
+/* 競賽資訊 */
+.competition-info {
+    padding: 100px 0;
+    background: var(--primary-dark);
+}
+
+.info-card {
+    background: var(--secondary-dark);
+    border-radius: var(--radius-large);
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-light);
+    transition: var(--transition-normal);
+}
+
+.info-card:hover {
+    border-color: var(--border-accent);
+    box-shadow: var(--shadow-glow);
+}
+
+.info-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 2rem;
+}
+
+.info-header i {
+    font-size: 1.5rem;
+    color: var(--text-accent);
+}
+
+.info-header h3 {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+}
+
+.info-content {
+    color: var(--text-secondary);
+}
+
+.announcement-item {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.announcement-item:last-child {
+    border-bottom: none;
+}
+
+.announcement-item .date {
+    display: inline-block;
+    background: var(--gradient-primary);
+    color: var(--text-primary);
+    padding: 4px 12px;
+    border-radius: var(--radius-small);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.theme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.theme-item {
+    background: var(--accent-dark);
+    padding: 2rem;
+    border-radius: var(--radius-normal);
+    text-align: center;
+    transition: var(--transition-normal);
+    border: 1px solid var(--border-light);
+}
+
+.theme-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--border-accent);
+    box-shadow: var(--shadow-hover);
+}
+
+.theme-item i {
+    font-size: 3rem;
+    color: var(--text-accent);
+    margin-bottom: 1rem;
+}
+
+.theme-item h4 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.theme-item p {
+    line-height: 1.6;
+}
+
+.qualification-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.qualification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--accent-dark);
+    border-radius: var(--radius-normal);
+    border: 1px solid var(--border-light);
+    transition: var(--transition-normal);
+}
+
+.qualification-item:hover {
+    border-color: var(--border-accent);
+}
+
+.qualification-item i {
+    font-size: 1.5rem;
+    color: var(--text-accent);
+    margin-top: 0.25rem;
+}
+
+.qualification-text h4 {
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+/* 競賽流程 */
+.competition-process {
+    padding: 100px 0;
+    background: var(--secondary-dark);
+}
+
+.process-timeline {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.process-timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--gradient-primary);
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.timeline-item {
+    display: flex;
+    margin-bottom: 4rem;
+    position: relative;
+}
+
+.timeline-item:nth-child(odd) {
+    flex-direction: row;
+}
+
+.timeline-item:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.timeline-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    z-index: 2;
+    box-shadow: var(--shadow-glow);
+}
+
+.timeline-icon i {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+}
+
+.timeline-content {
+    flex: 1;
+    background: var(--accent-dark);
+    padding: 2rem;
+    border-radius: var(--radius-normal);
+    margin: 0 2rem;
+    border: 1px solid var(--border-light);
+    transition: var(--transition-normal);
+    max-width: calc(50% - 50px);
+}
+
+.timeline-item:nth-child(odd) .timeline-content {
+    margin-right: calc(50% + 50px);
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+    margin-left: calc(50% + 50px);
+}
+
+.timeline-content:hover {
+    border-color: var(--border-accent);
+    box-shadow: var(--shadow-hover);
+}
+
+.timeline-content h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.timeline-date {
+    font-size: 0.9rem;
+    color: var(--text-accent);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-family: 'Space Mono', monospace;
+}
+
+.timeline-content p:last-child {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* 評分標準 */
+.evaluation-criteria {
+    padding: 100px 0;
+    background: var(--primary-dark);
+}
+
+.criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.criteria-card {
+    background: var(--secondary-dark);
+    border-radius: var(--radius-large);
+    padding: 2.5rem;
+    text-align: center;
+    border: 1px solid var(--border-light);
+    transition: var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.criteria-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-primary);
+}
+
+.criteria-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--border-accent);
+    box-shadow: var(--shadow-hover);
+}
+
+.criteria-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
+    box-shadow: var(--shadow-glow);
+}
+
+.criteria-icon i {
+    font-size: 2rem;
+    color: var(--text-primary);
+}
+
+.criteria-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.criteria-weight {
+    font-size: 2rem;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1.5rem;
+    font-family: 'Space Mono', monospace;
+}
+
+.criteria-card ul {
+    list-style: none;
+    text-align: left;
+}
+
+.criteria-card li {
+    padding: 0.5rem 0;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-light);
+    position: relative;
+    padding-left: 20px;
+}
+
+.criteria-card li:last-child {
+    border-bottom: none;
+}
+
+.criteria-card li::before {
+    content: '▶';
+    position: absolute;
+    left: 0;
+    color: var(--text-accent);
+    font-size: 0.8rem;
+}
+
+/* 獎勵方式 */
+.rewards-section {
+    padding: 100px 0;
+    background: var(--secondary-dark);
+}
+
+.rewards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.reward-card {
+    background: var(--accent-dark);
+    border-radius: var(--radius-large);
+    padding: 3rem;
+    text-align: center;
+    border: 1px solid var(--border-light);
+    transition: var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.reward-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: var(--gradient-primary);
+}
+
+.reward-card.champion::before {
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+}
+
+.reward-card.runner-up::before {
+    background: linear-gradient(135deg, #c0c0c0, #e5e5e5);
+}
+
+.reward-card.third-place::before {
+    background: linear-gradient(135deg, #cd7f32, #daa520);
+}
+
+.reward-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--border-accent);
+    box-shadow: var(--shadow-hover);
+}
+
+.reward-badge {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
+    box-shadow: var(--shadow-glow);
+}
+
+.champion .reward-badge {
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+}
+
+.runner-up .reward-badge {
+    background: linear-gradient(135deg, #c0c0c0, #e5e5e5);
+}
+
+.third-place .reward-badge {
+    background: linear-gradient(135deg, #cd7f32, #daa520);
+}
+
+.reward-badge i {
+    font-size: 2.5rem;
+    color: var(--primary-dark);
+}
+
+.reward-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.reward-amount {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    font-family: 'Space Mono', monospace;
+}
+
+.reward-subtitle {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+}
+
+.reward-benefits {
+    list-style: none;
+    text-align: left;
+}
+
+.reward-benefits li {
+    padding: 0.75rem 0;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.reward-benefits li:last-child {
+    border-bottom: none;
+}
+
+.reward-benefits i {
+    color: var(--text-accent);
+    width: 20px;
+}
+
+.special-awards {
+    text-align: center;
+}
+
+.special-title {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    color: var(--text-primary);
+}
+
+.special-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.special-award {
+    background: var(--accent-dark);
+    padding: 2rem;
+    border-radius: var(--radius-normal);
+    border: 1px solid var(--border-light);
+    transition: var(--transition-normal);
+}
+
+.special-award:hover {
+    border-color: var(--border-accent);
+    transform: translateY(-3px);
+}
+
+.special-award i {
+    font-size: 2rem;
+    color: var(--text-accent);
+    margin-bottom: 1rem;
+}
+
+.special-award h4 {
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.special-award p {
+    color: var(--text-accent);
+    font-weight: 600;
+    font-family: 'Space Mono', monospace;
+}
+
+/* 報名區域 */
+.register-section {
+    padding: 100px 0;
+    background: var(--primary-dark);
+}
+
+.register-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+}
+
+.register-info h3 {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    color: var(--text-primary);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--secondary-dark);
+    border-radius: var(--radius-normal);
+    border: 1px solid var(--border-light);
+    transition: var(--transition-normal);
+}
+
+.info-item:hover {
+    border-color: var(--border-accent);
+    box-shadow: var(--shadow-glow);
+}
+
+.info-item i {
+    font-size: 1.5rem;
+    color: var(--text-accent);
+    margin-top: 0.25rem;
+}
+
+.info-text h4 {
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.info-text p {
+    color: var(--text-secondary);
+}
+
+.notice-section {
+    background: var(--secondary-dark);
+    padding: 2rem;
+    border-radius: var(--radius-normal);
+    border: 1px solid var(--border-light);
+}
+
+.notice-section h4 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.notice-section i {
+    color: var(--warning);
+}
+
+.notice-list {
+    list-style: none;
+    color: var(--text-secondary);
+}
+
+.notice-list li {
+    padding: 0.5rem 0;
+    padding-left: 20px;
+    position: relative;
+}
+
+.notice-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--text-accent);
+}
+
+.register-form-container {
+    background: var(--secondary-dark);
+    padding: 3rem;
+    border-radius: var(--radius-large);
+    border: 1px solid var(--border-light);
+}
+
+.google-form-embed h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.google-form-embed p {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.form-preview h4 {
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+}
+
+.form-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.form-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem;
+    background: var(--accent-dark);
+    border-radius: var(--radius-small);
+    border: 1px solid var(--border-light);
+}
+
+.form-item i {
+    color: var(--text-accent);
+}
+
+.form-item span {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* 文件下載區 */
+.downloads-section {
+    padding: 100px 0;
+    background: var(--secondary-dark);
+}
+
+.downloads-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.download-card {
+    background: var(--accent-dark);
+    border-radius: var(--radius-large);
+    padding: 2.5rem;
+    text-align: center;
+    border: 1px solid var(--border-light);
+    transition: var(--transition-normal);
+}
+
+.download-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--border-accent);
+    box-shadow: var(--shadow-hover);
+}
+
+.download-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
+    box-shadow: var(--shadow-glow);
+}
+
+.download-icon i {
+    font-size: 2rem;
+    color: var(--text-primary);
+}
+
+.download-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.download-card p {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.download-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.file-size {
+    color: var(--text-muted);
+}
+
+.file-type {
+    background: var(--gradient-primary);
+    color: var(--text-primary);
+    padding: 4px 12px;
+    border-radius: var(--radius-small);
+    font-weight: 600;
+    font-family: 'Space Mono', monospace;
+}
+
+.download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gradient-primary);
+    color: var(--text-primary);
+    padding: 12px 24px;
+    border-radius: var(--radius-normal);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition-normal);
+}
+
+.download-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.download-notice {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.notice-box {
+    background: var(--accent-dark);
+    padding: 2rem;
+    border-radius: var(--radius-normal);
+    border: 1px solid var(--border-light);
+    display: flex;
+    gap: 1rem;
+}
+
+.notice-box i {
+    font-size: 1.5rem;
+    color: var(--info);
+    margin-top: 0.25rem;
+}
+
+.notice-content h4 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.notice-content ul {
+    list-style: none;
+    color: var(--text-secondary);
+}
+
+.notice-content li {
+    padding: 0.25rem 0;
+    padding-left: 15px;
+    position: relative;
+}
+
+.notice-content li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--success);
+}
+
+/* 頁尾 */
+.footer {
+    background: var(--primary-dark);
+    border-top: 1px solid var(--border-light);
+    padding: 60px 0 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 4rem;
+    margin-bottom: 3rem;
+}
+
+.footer-main {
+    color: var(--text-secondary);
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+}
+
+.footer-logo i {
+    margin-right: 12px;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.footer-description {
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.contact-item i {
+    color: var(--text-accent);
+    width: 20px;
+}
+
+.footer-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.footer-section h4 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-section ul li a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+.footer-section ul li a:hover {
+    color: var(--text-accent);
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--secondary-dark);
+    border: 1px solid var(--border-light);
+    border-radius: 50%;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+.social-link:hover {
+    background: var(--gradient-primary);
+    color: var(--text-primary);
+    border-color: var(--border-accent);
+    transform: translateY(-2px);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-light);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* 返回頂部按鈕 */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--gradient-primary);
+    color: var(--text-primary);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--transition-normal);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1000;
+    box-shadow: var(--shadow-glow);
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* 動畫效果 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+@keyframes dataTransfer {
+    0% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+/* 響應式設計 */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+    
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 90px; /* 配合新的導航高度 */
+        flex-direction: column;
+        background: #007bff !important; /* 強制藍色背景，手機版也不變白 */
+        width: 100%;
+        text-align: center;
+        transition: var(--transition-normal);
+        padding: 2rem 0;
+        border-top: 3px solid #0056b3; /* 深藍色邊框 */
+        box-shadow: 0 4px 20px rgba(0, 123, 255, 0.3);
+    }
+    
+    .nav-menu a {
+        margin: 12px 20px; /* 增加外邊距 */
+        display: flex;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        color: #ffffff;
+        padding: 18px 20px; /* 調整內邊距避免跑版 */
+        font-size: 1rem; /* 調整字體大小 */
+        border-radius: 12px; /* 增加圓角 */
+        min-height: 50px; /* 設定最小高度 */
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap; /* 防止文字換行 */
+        text-overflow: ellipsis; /* 溢出時顯示省略號 */
+        overflow: hidden; /* 隱藏溢出文字 */
+        max-width: calc(100% - 40px); /* 限制最大寬度 */
+    }
+    
+    .nav-menu.active {
+        left: 0;
+    }
+    
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 3rem;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-stats {
+        justify-content: center;
+        gap: 2rem;
+    }
+    
+    .ai-animation {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .poster-title-container {
+        padding: 3rem 1rem 1.5rem;
+    }
+    
+    .poster-placeholder {
+        min-height: 50vh;
+    }
+    
+    .poster-image {
+        max-width: 95%;
+        max-height: 70vh;
+    }
+    
+    .poster-overlay {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .process-timeline::before {
+        left: 20px;
+    }
+    
+    .timeline-item {
+        flex-direction: column !important;
+        padding-left: 60px;
+    }
+    
+    .timeline-icon {
+        left: 20px !important;
+        transform: translateX(0) !important;
+    }
+    
+    .timeline-content {
+        margin: 0 !important;
+        max-width: none !important;
+    }
+    
+    .register-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .footer-links {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .footer-bottom {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .container {
+        padding: 0 15px;
+    }
+    
+    .form-buttons {
+        flex-direction: column;
+    }
+    
+    .rewards-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .criteria-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .downloads-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 導航列 */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(116, 118, 234, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    transition: var(--transition);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.nav-logo i {
+    margin-right: 10px;
+    font-size: 1.8rem;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-menu a:hover {
+    color: var(--primary-color);
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary-color);
+    transition: var(--transition);
+}
+
+.nav-menu a:hover::after {
+    width: 100%;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--text-dark);
+    margin: 3px 0;
+    transition: var(--transition);
+}
+
+/* 主視覺區域 */
+.hero {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="80" r="1" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    opacity: 0.3;
+}
+
+.hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content {
+    color: var(--white);
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+    background: linear-gradient(45deg, var(--white), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: var(--accent-color);
+    color: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(240, 147, 251, 0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+}
+
+.btn-secondary:hover {
+    background: var(--white);
+    color: var(--primary-color);
+}
+
+/* 程式碼動畫 */
+.hero-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.code-animation {
+    width: 400px;
+    height: 300px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    position: relative;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.code-line {
+    height: 20px;
+    margin: 15px 0;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.code-line::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+    animation: codeLine 3s infinite;
+}
+
+.code-line:nth-child(1) {
+    width: 80%;
+    animation-delay: 0s;
+}
+
+.code-line:nth-child(2) {
+    width: 60%;
+    animation-delay: 0.5s;
+}
+
+.code-line:nth-child(3) {
+    width: 90%;
+    animation-delay: 1s;
+}
+
+.code-line:nth-child(4) {
+    width: 70%;
+    animation-delay: 1.5s;
+}
+
+@keyframes codeLine {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* 通用區段樣式 */
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* 關於比賽區段 */
+.about {
+    padding: 100px 0;
+    background: var(--light-bg);
+}
+
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.about-text p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    color: var(--text-light);
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.feature {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    text-align: center;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.feature i {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.feature h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+.feature p {
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+/* 賽程安排 */
+.schedule {
+    padding: 100px 0;
+    background: var(--white);
+}
+
+.timeline {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--primary-color);
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    display: flex;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.timeline-item:nth-child(odd) {
+    flex-direction: row;
+}
+
+.timeline-item:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.timeline-date {
+    flex: 1;
+    text-align: center;
+    padding: 1rem;
+    position: relative;
+}
+
+.timeline-date::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -8px;
+    width: 16px;
+    height: 16px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    transform: translateY(-50%);
+    border: 4px solid var(--white);
+    box-shadow: 0 0 0 4px var(--primary-color);
+}
+
+.timeline-item:nth-child(even) .timeline-date::before {
+    right: auto;
+    left: -8px;
+}
+
+.date {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.time {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.timeline-content {
+    flex: 1;
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    margin: 0 1rem;
+}
+
+.timeline-content h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.timeline-content p {
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+/* 獎項設置 */
+.prizes {
+    padding: 100px 0;
+    background: var(--light-bg);
+}
+
+.prizes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.prize-card {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.prize-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+.prize-card.gold::before {
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+}
+
+.prize-card.silver::before {
+    background: linear-gradient(135deg, #c0c0c0, #e5e5e5);
+}
+
+.prize-card.bronze::before {
+    background: linear-gradient(135deg, #cd7f32, #daa520);
+}
+
+.prize-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.prize-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.gold .prize-icon {
+    color: #ffd700;
+}
+
+.silver .prize-icon {
+    color: #c0c0c0;
+}
+
+.bronze .prize-icon {
+    color: #cd7f32;
+}
+
+.special .prize-icon {
+    color: var(--primary-color);
+}
+
+.prize-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+.prize-amount {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+.prize-benefits {
+    list-style: none;
+    text-align: left;
+}
+
+.prize-benefits li {
+    padding: 0.5rem 0;
+    color: var(--text-light);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.prize-benefits li:last-child {
+    border-bottom: none;
+}
+
+/* 報名表單 */
+.register {
+    padding: 100px 0;
+    background: var(--white);
+}
+
+.register-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.register-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    color: var(--text-dark);
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+}
+
+.info-item i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-right: 1rem;
+    margin-top: 0.25rem;
+}
+
+.info-item strong {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.info-item p {
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+.register-form {
+    background: var(--light-bg);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: auto;
+    margin-right: 0.5rem;
+}
+
+.terms-link {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.terms-link:hover {
+    text-decoration: underline;
+}
+
+.btn-full {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+}
+
+.team-members {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    margin-top: 1rem;
+}
+
+.team-members h4 {
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+/* 聯絡資訊 */
+.contact {
+    padding: 100px 0;
+    background: var(--light-bg);
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 4rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+}
+
+.contact-item i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-right: 1rem;
+    margin-top: 0.25rem;
+}
+
+.contact-item h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.contact-item p {
+    color: var(--text-light);
+}
+
+.social-links h3 {
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: var(--primary-color);
+    color: var(--white);
+    border-radius: 50%;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.social-icons a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+/* 頁尾 */
+.footer {
+    background: var(--text-dark);
+    color: var(--white);
+    padding: 2rem 0;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.footer-logo i {
+    margin-right: 10px;
+    color: var(--primary-color);
+}
+
+/* 返回頂部按鈕 */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--transition);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1000;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background: var(--secondary-color);
+    transform: translateY(-3px);
+}
+
+/* 響應式設計 */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+    
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background-color: var(--white);
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+        padding: 2rem 0;
+    }
+    
+    .nav-menu.active {
+        left: 0;
+    }
+    
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2rem;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-stats {
+        justify-content: center;
+    }
+    
+    .hero-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .code-animation {
+        width: 300px;
+        height: 200px;
+    }
+    
+    .timeline::before {
+        left: 20px;
+    }
+    
+    .timeline-item {
+        flex-direction: column !important;
+        padding-left: 50px;
+    }
+    
+    .timeline-date::before {
+        left: -28px !important;
+        right: auto !important;
+    }
+    
+    .timeline-content {
+        margin: 0;
+    }
+    
+    .register-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .features {
+        grid-template-columns: 1fr;
+    }
+    
+    .prizes-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .container {
+        padding: 0 15px;
+    }
+}
+
+/* 手機響應式設計 - 海報區域 */
+@media (max-width: 480px) {
+    .poster-title-container {
+        padding: 2rem 1rem 1rem;
+    }
+    
+    .poster-placeholder {
+        min-height: 40vh;
+    }
+    
+    .poster-overlay span {
+        display: none;
+    }
+    
+    .poster-overlay {
+        padding: 0.8rem;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        justify-content: center;
+    }
+}
+</style>
+
+</head>
+<body>
+    <!-- 導航列 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-brain"></i>
+                
+                <style>
+                    .nav-logo {
+                        justify-content: flex-start !important;
+                        text-align: left !important;
+                    }
+                </style>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">首頁</a></li>
+                <li><a href="#poster">競賽海報</a></li>
+                <li><a href="#info">競賽資訊</a></li>
+                <li><a href="#process">競賽流程</a></li>
+                <li><a href="#criteria">評分標準</a></li>
+                <li><a href="#rewards">獎勵方式</a></li>
+                <li><a href="#register">立即報名</a></li>
+                <li><a href="#downloads">文件下載</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主視覺區域 -->
+    <section id="home" class="hero">
+        <div class="neural-network-bg"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-microchip"></i>
+                    <span>2025 AI Competition</span>
+                </div>
+                <h1 class="hero-title">人工智慧競賽</h1>
+                <p class="hero-subtitle">探索AI的無限可能，創造未來科技</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number" data-target="1000">0</span>
+                        <span class="stat-label">參賽者</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="100000">0</span>
+                        <span class="stat-label">總獎金</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="30">0</span>
+                        <span class="stat-label">競賽天數</span>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#register" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i>
+                        立即報名
+                    </a>
+                    <a href="#info" class="btn btn-secondary">
+                        <i class="fas fa-info-circle"></i>
+                        了解更多
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="ai-animation">
+                    <div class="neural-node"></div>
+                    <div class="neural-node"></div>
+                    <div class="neural-node"></div>
+                    <div class="neural-node"></div>
+                    <div class="neural-node"></div>
+                    <div class="neural-connection"></div>
+                    <div class="neural-connection"></div>
+                    <div class="neural-connection"></div>
+                    <div class="neural-connection"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 競賽海報區域 -->
+    <section id="poster" class="poster-section">
+        <div class="poster-title-container">
+            <h2 class="section-title">
+                <i class="fas fa-image"></i>
+                競賽海報
+            </h2>
+        </div>
+        <div class="poster-fullwidth">
+            <div class="poster-placeholder">
+                <img src="海報放置處.png" alt="AI競賽海報" class="poster-image">
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 競賽資訊 -->
+    <section id="info" class="competition-info">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-info-circle"></i>
+                競賽資訊
+            </h2>
+            
+            <!-- 競賽公告 -->
+            <div class="info-card">
+                <div class="info-header">
+                    <i class="fas fa-bullhorn"></i>
+                    <h3>競賽公告</h3>
+                </div>
+                <div class="info-content">
+                    <div class="announcement-item">
+                        <span class="date">2025/03/01</span>
+                        <p>2025 AI人工智慧競賽正式開放報名！</p>
+                    </div>
+                    <div class="announcement-item">
+                        <span class="date">2025/02/15</span>
+                        <p>競賽網站正式上線，詳細資訊請參閱各項目說明</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 競賽主題 -->
+            <div class="info-card">
+                <div class="info-header">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>競賽主題</h3>
+                </div>
+                <div class="info-content">
+                    <div class="theme-grid">
+                        <div class="theme-item">
+                            <i class="fas fa-eye"></i>
+                            <h4>電腦視覺</h4>
+                            <p>影像辨識、物件偵測、圖像分析等相關應用</p>
+                        </div>
+                        <div class="theme-item">
+                            <i class="fas fa-comments"></i>
+                            <h4>自然語言處理</h4>
+                            <p>文本分析、語言翻譯、對話系統等AI應用</p>
+                        </div>
+                        <div class="theme-item">
+                            <i class="fas fa-robot"></i>
+                            <h4>機器學習</h4>
+                            <p>預測模型、深度學習、智能推薦系統</p>
+                        </div>
+                        <div class="theme-item">
+                            <i class="fas fa-brain"></i>
+                            <h4>智能創新</h4>
+                            <p>創新AI應用、跨領域整合解決方案</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 參賽資格 -->
+            <div class="info-card">
+                <div class="info-header">
+                    <i class="fas fa-user-check"></i>
+                    <h3>參賽資格</h3>
+                </div>
+                <div class="info-content">
+                    <div class="qualification-list">
+                        <div class="qualification-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div class="qualification-text">
+                                <h4>學生組</h4>
+                                <p>高中、大學、研究所在學學生（需提供學生證明）</p>
+                            </div>
+                        </div>
+                        <div class="qualification-item">
+                            <i class="fas fa-briefcase"></i>
+                            <div class="qualification-text">
+                                <h4>專業組</h4>
+                                <p>AI相關從業人員、研究人員、技術愛好者</p>
+                            </div>
+                        </div>
+                        <div class="qualification-item">
+                            <i class="fas fa-users"></i>
+                            <div class="qualification-text">
+                                <h4>團隊規定</h4>
+                                <p>可個人參賽或組隊參賽（團隊最多4人）</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 競賽流程 -->
+    <section id="process" class="competition-process">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-route"></i>
+                競賽流程
+            </h2>
+            <div class="process-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>報名階段</h3>
+                        <p class="timeline-date">2025/03/01 - 2025/04/30</p>
+                        <p>線上報名，提交團隊資訊與作品構想</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>資格審核</h3>
+                        <p class="timeline-date">2025/05/01 - 2025/05/15</p>
+                        <p>審核參賽資格，確認比賽項目分組</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>開發階段</h3>
+                        <p class="timeline-date">2025/05/16 - 2025/06/15</p>
+                        <p>30天開發期，參賽者進行AI模型開發與測試</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>作品提交</h3>
+                        <p class="timeline-date">2025/06/16 - 2025/06/20</p>
+                        <p>提交最終作品、技術文件與展示影片</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>初步評審</h3>
+                        <p class="timeline-date">2025/06/21 - 2025/06/30</p>
+                        <p>專業評審團進行作品初步評選</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-presentation"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>決賽展示</h3>
+                        <p class="timeline-date">2025/07/05</p>
+                        <p>入圍團隊現場展示，評審提問與最終評選</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>頒獎典禮</h3>
+                        <p class="timeline-date">2025/07/06</p>
+                        <p>公布得獎結果，舉行頒獎典禮</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 評分標準 -->
+    <section id="criteria" class="evaluation-criteria">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-clipboard-check"></i>
+                評分標準
+            </h2>
+            <div class="criteria-grid">
+                <div class="criteria-card">
+                    <div class="criteria-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>技術創新</h3>
+                    <div class="criteria-weight">30%</div>
+                    <ul>
+                        <li>演算法創新性</li>
+                        <li>技術難度與複雜度</li>
+                        <li>模型架構設計</li>
+                        <li>技術整合能力</li>
+                    </ul>
+                </div>
+                <div class="criteria-card">
+                    <div class="criteria-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>解決方案</h3>
+                    <div class="criteria-weight">25%</div>
+                    <ul>
+                        <li>問題定義清晰度</li>
+                        <li>解決方案完整性</li>
+                        <li>實用性與可行性</li>
+                        <li>社會影響力</li>
+                    </ul>
+                </div>
+                <div class="criteria-card">
+                    <div class="criteria-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>效果表現</h3>
+                    <div class="criteria-weight">25%</div>
+                    <ul>
+                        <li>準確率與效能</li>
+                        <li>模型穩定性</li>
+                        <li>測試結果驗證</li>
+                        <li>性能指標達成</li>
+                    </ul>
+                </div>
+                <div class="criteria-card">
+                    <div class="criteria-icon">
+                        <i class="fas fa-presentation"></i>
+                    </div>
+                    <h3>展示呈現</h3>
+                    <div class="criteria-weight">20%</div>
+                    <ul>
+                        <li>簡報品質</li>
+                        <li>技術文件完整性</li>
+                        <li>現場展示效果</li>
+                        <li>團隊合作表現</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 獎勵方式 -->
+    <section id="rewards" class="rewards-section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-trophy"></i>
+                獎勵方式
+            </h2>
+            <div class="rewards-grid">
+                <div class="reward-card champion">
+                    <div class="reward-badge">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>冠軍</h3>
+                    <div class="reward-amount">NT$ 50,000</div>
+                    <div class="reward-subtitle">學生組 / 專業組各一名</div>
+                    <ul class="reward-benefits">
+                        <li><i class="fas fa-money-bill-wave"></i> 獎金 50,000 元</li>
+                        <li><i class="fas fa-certificate"></i> 冠軍獎狀</li>
+                        <li><i class="fas fa-briefcase"></i> 頂尖企業實習機會</li>
+                        <li><i class="fas fa-handshake"></i> AI 產業導師輔導</li>
+                    </ul>
+                </div>
+                <div class="reward-card runner-up">
+                    <div class="reward-badge">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>亞軍</h3>
+                    <div class="reward-amount">NT$ 30,000</div>
+                    <div class="reward-subtitle">學生組 / 專業組各一名</div>
+                    <ul class="reward-benefits">
+                        <li><i class="fas fa-money-bill-wave"></i> 獎金 30,000 元</li>
+                        <li><i class="fas fa-certificate"></i> 亞軍獎狀</li>
+                        <li><i class="fas fa-book"></i> AI 專業書籍一套</li>
+                        <li><i class="fas fa-laptop"></i> 高階 GPU 運算資源</li>
+                    </ul>
+                </div>
+                <div class="reward-card third-place">
+                    <div class="reward-badge">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>季軍</h3>
+                    <div class="reward-amount">NT$ 20,000</div>
+                    <div class="reward-subtitle">學生組 / 專業組各一名</div>
+                    <ul class="reward-benefits">
+                        <li><i class="fas fa-money-bill-wave"></i> 獎金 20,000 元</li>
+                        <li><i class="fas fa-certificate"></i> 季軍獎狀</li>
+                        <li><i class="fas fa-play-circle"></i> 線上 AI 課程</li>
+                        <li><i class="fas fa-users"></i> 技術社群加入資格</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="special-awards">
+                <h3 class="special-title">特別獎項</h3>
+                <div class="special-grid">
+                    <div class="special-award">
+                        <i class="fas fa-lightbulb"></i>
+                        <h4>最佳創意獎</h4>
+                        <p>NT$ 10,000</p>
+                    </div>
+                    <div class="special-award">
+                        <i class="fas fa-heart"></i>
+                        <h4>社會影響獎</h4>
+                        <p>NT$ 10,000</p>
+                    </div>
+                    <div class="special-award">
+                        <i class="fas fa-code"></i>
+                        <h4>技術突破獎</h4>
+                        <p>NT$ 10,000</p>
+                    </div>
+                    <div class="special-award">
+                        <i class="fas fa-star"></i>
+                        <h4>人氣獎</h4>
+                        <p>NT$ 5,000</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 立即報名 -->
+    <section id="register" class="register-section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-user-plus"></i>
+                立即報名
+            </h2>
+            <div class="register-content">
+                <div class="register-info">
+                    <h3>報名資訊</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <div class="info-text">
+                                <h4>報名期間</h4>
+                                <p>2025年3月1日 - 4月30日</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-users"></i>
+                            <div class="info-text">
+                                <h4>參賽方式</h4>
+                                <p>個人參賽或團隊參賽（最多4人）</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-gift"></i>
+                            <div class="info-text">
+                                <h4>報名費用</h4>
+                                <p>完全免費</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="info-text">
+                                <h4>比賽地點</h4>
+                                <p>線上 + 決賽現場展示</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="register-form-container">
+                    <div class="google-form-embed">
+                        <h3>
+                            <i class="fas fa-edit"></i>
+                            填寫報名表單
+                        </h3>
+                        <p>請點擊下方按鈕前往 Google 表單完成報名</p>
+                        
+                        <div class="form-buttons">
+                            <a href="https://forms.google.com/create" target="_blank" class="btn btn-primary btn-large">
+                                <i class="fab fa-google"></i>
+                                前往 Google 表單報名
+                            </a>
+                            <a href="#info" class="btn btn-outline">
+                                <i class="fas fa-info-circle"></i>
+                                查看詳細資訊
+                            </a>
+                        </div>
+                        
+                        <div class="form-preview">
+                            <h4>報名表單包含以下資訊：</h4>
+                            <div class="form-items">
+                                <div class="form-item">
+                                    <i class="fas fa-user"></i>
+                                    <span>個人/團隊基本資料</span>
+                                </div>
+                                <div class="form-item">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>學歷與經驗背景</span>
+                                </div>
+                                <div class="form-item">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>參賽主題選擇</span>
+                                </div>
+                                <div class="form-item">
+                                    <i class="fas fa-file-alt"></i>
+                                    <span>作品構想描述</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <p>
+                        </div>
+                        <div class="notice-section">
+                            <h4><i class="fas fa-exclamation-triangle"></i> 注意事項</h4>
+                            <ul class="notice-list">
+                                <li>報名前請詳閱競賽規則與評分標準</li>
+                                <li>提交作品需為原創，不得抄襲</li>
+                                <li>團隊成員需在報名時確定，後續不得更換</li>
+                                <li>所有參賽者需同意智慧財產權相關條款</li>
+                                <li>主辦單位保留最終解釋權</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 文件下載區 -->
+    <section id="downloads" class="downloads-section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-download"></i>
+                相關文件下載
+            </h2>
+            <div class="downloads-grid">
+                <div class="download-card">
+                    <div class="download-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h3>競賽規則手冊</h3>
+                    <p>詳細的競賽規則、評分標準與注意事項</p>
+                    <div class="download-info">
+                        <span class="file-size">2.5 MB</span>
+                        <span class="file-type">PDF</span>
+                    </div>
+                    <a href="#" class="download-btn">
+                        <i class="fas fa-download"></i>
+                        下載
+                    </a>
+                </div>
+                
+                <div class="download-card">
+                    <div class="download-icon">
+                        <i class="fas fa-file-powerpoint"></i>
+                    </div>
+                    <h3>參賽指南簡報</h3>
+                    <p>競賽流程、時程安排與常見問題解答</p>
+                    <div class="download-info">
+                        <span class="file-size">8.1 MB</span>
+                        <span class="file-type">PPTX</span>
+                    </div>
+                    <a href="#" class="download-btn">
+                        <i class="fas fa-download"></i>
+                        下載
+                    </a>
+                </div>
+                
+                <div class="download-card">
+                    <div class="download-icon">
+                        <i class="fas fa-file-code"></i>
+                    </div>
+                    <h3>資料集範例</h3>
+                    <p>訓練用資料集範例與API使用說明</p>
+                    <div class="download-info">
+                        <span class="file-size">125 MB</span>
+                        <span class="file-type">ZIP</span>
+                    </div>
+                    <a href="#" class="download-btn">
+                        <i class="fas fa-download"></i>
+                        下載
+                    </a>
+                </div>
+                
+                <div class="download-card">
+                    <div class="download-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>技術文件模板</h3>
+                    <p>作品提交時需要的技術文件格式範本</p>
+                    <div class="download-info">
+                        <span class="file-size">1.2 MB</span>
+                        <span class="file-type">DOCX</span>
+                    </div>
+                    <a href="#" class="download-btn">
+                        <i class="fas fa-download"></i>
+                        下載
+                    </a>
+                </div>
+                
+                <div class="download-card">
+                    <div class="download-icon">
+                        <i class="fas fa-file-video"></i>
+                    </div>
+                    <h3>展示影片範例</h3>
+                    <p>優秀作品展示影片範例與製作建議</p>
+                    <div class="download-info">
+                        <span class="file-size">45 MB</span>
+                        <span class="file-type">MP4</span>
+                    </div>
+                    <a href="#" class="download-btn">
+                        <i class="fas fa-download"></i>
+                        下載
+                    </a>
+                </div>
+                
+                <div class="download-card">
+                    <div class="download-icon">
+                        <i class="fas fa-file-excel"></i>
+                    </div>
+                    <h3>評分表格</h3>
+                    <p>評審使用的評分表格，幫助參賽者了解評分標準</p>
+                    <div class="download-info">
+                        <span class="file-size">850 KB</span>
+                        <span class="file-type">XLSX</span>
+                    </div>
+                    <a href="#" class="download-btn">
+                        <i class="fas fa-download"></i>
+                        下載
+                    </a>
+                </div>
+            </div>
+            
+            <div class="download-notice">
+                <div class="notice-box">
+                    <i class="fas fa-info-circle"></i>
+                    <div class="notice-content">
+                        <h4>下載須知</h4>
+                        <ul>
+                            <li>所有文件均為免費下載</li>
+                            <li>建議使用最新版本的軟體開啟</li>
+                            <li>如有問題請聯繫主辦單位</li>
+                            <li>文件內容可能會不定期更新</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 聯絡資訊與頁尾 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-main">
+                    <div class="footer-logo">
+                        <i class="fas fa-brain"></i>
+                        <span>AI Challenge 2025</span>
+                    </div>
+                    <p class="footer-description">
+                        探索AI的無限可能，創造未來科技。加入我們的行列，在人工智慧的世界中展現你的才華！
+                    </p>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>ai.challenge2025@example.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>(02) 2771-2171</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>台北市大安區忠孝東路三段1號</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-section">
+                        <h4>競賽資訊</h4>
+                        <ul>
+                            <li><a href="#info">競賽公告</a></li>
+                            <li><a href="#process">競賽流程</a></li>
+                            <li><a href="#criteria">評分標準</a></li>
+                            <li><a href="#rewards">獎勵方式</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>參賽指南</h4>
+                        <ul>
+                            <li><a href="#register">立即報名</a></li>
+                            <li><a href="#downloads">文件下載</a></li>
+                            <li><a href="#">常見問題</a></li>
+                            <li><a href="#">技術支援</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>關注我們</h4>
+                        <div class="social-links">
+                            <a href="#" class="social-link">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2025 AI Challenge. 版權所有 | 隱私政策 | 使用條款</p>
+                </div>
+                <div class="footer-tech">
+                    <p>Powered by AI Technology</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回頂部按鈕 -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+<script>
+// AI競賽網站 JavaScript
+
+// DOM 元素
+const hamburger = document.querySelector('.hamburger');
+const navMenu = document.querySelector('.nav-menu');
+const backToTopBtn = document.getElementById('backToTop');
+
+// 初始化
+document.addEventListener('DOMContentLoaded', function() {
+    // 初始化動畫
+    initAnimations();
+    
+    // 初始化事件監聽器
+    initEventListeners();
+    
+    // 初始化數字動畫
+    animateNumbers();
+    
+    // 初始化AI視覺效果
+    initAIEffects();
+});
+
+// 初始化事件監聽器
+function initEventListeners() {
+    // 漢堡選單切換
+    if (hamburger) {
+        hamburger.addEventListener('click', toggleMobileMenu);
+    }
+    
+    // 導航連結點擊
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = link.getAttribute('href');
+            scrollToSection(targetId);
+            closeMobileMenu();
+        });
+    });
+    
+    // 滾動事件
+    window.addEventListener('scroll', handleScroll);
+    
+    // 返回頂部按鈕
+    if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', scrollToTop);
+    }
+    
+    // 平滑滾動到各區段的按鈕
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = link.getAttribute('href');
+            if (targetId !== '#') {
+                scrollToSection(targetId);
+            }
+        });
+    });
+    
+    // 海報點擊放大
+    const posterPlaceholder = document.querySelector('.poster-placeholder');
+    if (posterPlaceholder) {
+        posterPlaceholder.addEventListener('click', showPosterModal);
+    }
+    
+    // 下載按鈕點擊
+    document.querySelectorAll('.download-btn').forEach(btn => {
+        btn.addEventListener('click', handleDownload);
+    });
+}
+
+// 漢堡選單切換
+function toggleMobileMenu() {
+    hamburger.classList.toggle('active');
+    navMenu.classList.toggle('active');
+    
+    // 動畫效果
+    const spans = hamburger.querySelectorAll('span');
+    if (hamburger.classList.contains('active')) {
+        spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+        spans[1].style.opacity = '0';
+        spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+    } else {
+        spans[0].style.transform = 'none';
+        spans[1].style.opacity = '1';
+        spans[2].style.transform = 'none';
+    }
+}
+
+// 關閉行動選單
+function closeMobileMenu() {
+    if (hamburger && navMenu) {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+        
+        const spans = hamburger.querySelectorAll('span');
+        spans[0].style.transform = 'none';
+        spans[1].style.opacity = '1';
+        spans[2].style.transform = 'none';
+    }
+}
+
+// 滾動到指定區段
+function scrollToSection(targetId) {
+    const targetElement = document.querySelector(targetId);
+    if (targetElement) {
+        const offsetTop = targetElement.offsetTop - 80; // 考慮導航列高度
+        window.scrollTo({
+            top: offsetTop,
+            behavior: 'smooth'
+        });
+    }
+}
+
+// 處理滾動事件
+function handleScroll() {
+    // 導航列背景效果 - 紅色主題
+    const navbar = document.querySelector('.navbar');
+    if (navbar) {
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled'); // 添加滾動class
+        } else {
+            navbar.classList.remove('scrolled'); // 移除滾動class
+        }
+    }
+    
+    // 返回頂部按鈕顯示/隱藏
+    if (backToTopBtn) {
+        if (window.scrollY > 300) {
+            backToTopBtn.classList.add('show');
+        } else {
+            backToTopBtn.classList.remove('show');
+        }
+    }
+    
+    // 視差滾動效果
+    const heroSection = document.querySelector('.hero');
+    if (heroSection) {
+        const scrolled = window.pageYOffset;
+        const parallax = scrolled * 0.3;
+        const neuralBg = heroSection.querySelector('.neural-network-bg');
+        if (neuralBg) {
+            neuralBg.style.transform = `translateY(${parallax}px)`;
+        }
+    }
+}
+
+// 返回頂部
+function scrollToTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+// 數字動畫
+function animateNumbers() {
+    const numbers = document.querySelectorAll('.stat-number');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const target = parseInt(entry.target.getAttribute('data-target'));
+                animateValue(entry.target, 0, target, 2500);
+                observer.unobserve(entry.target);
+            }
+        });
+    });
+    
+    numbers.forEach(number => {
+        observer.observe(number);
+    });
+}
+
+// 數值動畫函數
+function animateValue(element, start, end, duration) {
+    let startTimestamp = null;
+    const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        const current = Math.floor(progress * (end - start) + start);
+        
+        // 格式化數字顯示
+        if (end >= 1000) {
+            element.innerHTML = current.toLocaleString();
+        } else {
+            element.innerHTML = current;
+        }
+        
+        if (progress < 1) {
+            window.requestAnimationFrame(step);
+        }
+    };
+    window.requestAnimationFrame(step);
+}
+
+// 初始化動畫
+function initAnimations() {
+    // 淡入動畫觀察器
+    const fadeInObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    });
+    
+    // 為需要動畫的元素添加觀察
+    const animatedElements = document.querySelectorAll(`
+        .info-card, 
+        .theme-item, 
+        .qualification-item, 
+        .timeline-item, 
+        .criteria-card, 
+        .reward-card, 
+        .special-award, 
+        .download-card,
+        .info-item
+    `);
+    
+    animatedElements.forEach((el, index) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+        fadeInObserver.observe(el);
+    });
+}
+
+// 初始化AI視覺效果
+function initAIEffects() {
+    // 神經網路節點動態效果
+    const neuralNodes = document.querySelectorAll('.neural-node');
+    neuralNodes.forEach((node, index) => {
+        // 隨機閃爍效果
+        setInterval(() => {
+            if (Math.random() > 0.7) {
+                node.style.boxShadow = '0 0 30px rgba(0, 212, 255, 0.8)';
+                setTimeout(() => {
+                    node.style.boxShadow = '0 0 20px rgba(0, 212, 255, 0.3)';
+                }, 200);
+            }
+        }, 2000 + index * 500);
+    });
+    
+    // 動態背景粒子效果
+    createParticleEffect();
+}
+
+// 創建粒子效果
+function createParticleEffect() {
+    const hero = document.querySelector('.hero');
+    if (!hero) return;
+    
+    // 創建粒子容器
+    const particleContainer = document.createElement('div');
+    particleContainer.className = 'particle-container';
+    particleContainer.style.cssText = `
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+    `;
+    hero.appendChild(particleContainer);
+    
+    // 創建粒子
+    for (let i = 0; i < 50; i++) {
+        createParticle(particleContainer);
+    }
+}
+
+// 創建單個粒子
+function createParticle(container) {
+    const particle = document.createElement('div');
+    particle.style.cssText = `
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: #00d4ff;
+        border-radius: 50%;
+        opacity: 0;
+        animation: particleFloat ${5 + Math.random() * 10}s infinite linear;
+        left: ${Math.random() * 100}%;
+        top: 100%;
+        box-shadow: 0 0 6px #00d4ff;
+    `;
+    
+    container.appendChild(particle);
+    
+    // 動畫結束後移除粒子並創建新的
+    particle.addEventListener('animationend', () => {
+        particle.remove();
+        createParticle(container);
+    });
+}
+
+// 添加粒子動畫CSS
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes particleFloat {
+        0% {
+            transform: translateY(0) translateX(0);
+            opacity: 0;
+        }
+        10% {
+            opacity: 1;
+        }
+        90% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-100vh) translateX(${Math.random() * 200 - 100}px);
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(style);
+
+// 海報放大顯示
+function showPosterModal() {
+    const modal = document.createElement('div');
+    modal.className = 'poster-modal';
+    modal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(10, 10, 15, 0.95);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+    `;
+    
+    const posterImg = document.createElement('img');
+    posterImg.src = '海報放置處.svg';
+    posterImg.style.cssText = `
+        max-width: 90%;
+        max-height: 90%;
+        border-radius: 12px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        transition: transform 0.3s ease;
+    `;
+    
+    const closeBtn = document.createElement('button');
+    closeBtn.innerHTML = '<i class="fas fa-times"></i>';
+    closeBtn.style.cssText = `
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(0, 212, 255, 0.2);
+        border: 1px solid #00d4ff;
+        color: #00d4ff;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+    `;
+    
+    closeBtn.addEventListener('mouseenter', () => {
+        closeBtn.style.background = '#00d4ff';
+        closeBtn.style.color = '#0a0a0f';
+    });
+    
+    closeBtn.addEventListener('mouseleave', () => {
+        closeBtn.style.background = 'rgba(0, 212, 255, 0.2)';
+        closeBtn.style.color = '#00d4ff';
+    });
+    
+    modal.appendChild(posterImg);
+    modal.appendChild(closeBtn);
+    document.body.appendChild(modal);
+    
+    // 關閉模態框
+    const closeModal = () => {
+        modal.style.opacity = '0';
+        setTimeout(() => {
+            document.body.removeChild(modal);
+        }, 300);
+    };
+    
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    
+    closeBtn.addEventListener('click', closeModal);
+    
+    // 鍵盤ESC關閉
+    const handleKeyPress = (e) => {
+        if (e.key === 'Escape') {
+            closeModal();
+            document.removeEventListener('keydown', handleKeyPress);
+        }
+    };
+    document.addEventListener('keydown', handleKeyPress);
+    
+    // 入場動畫
+    modal.style.opacity = '0';
+    document.body.appendChild(modal);
+    setTimeout(() => {
+        modal.style.transition = 'opacity 0.3s ease';
+        modal.style.opacity = '1';
+    }, 10);
+}
+
+// 處理下載
+function handleDownload(e) {
+    e.preventDefault();
+    
+    const downloadBtn = e.currentTarget;
+    const originalText = downloadBtn.innerHTML;
+    
+    // 顯示下載動畫
+    downloadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 下載中...';
+    downloadBtn.style.pointerEvents = 'none';
+    
+    // 模擬下載過程
+    setTimeout(() => {
+        downloadBtn.innerHTML = '<i class="fas fa-check"></i> 下載完成';
+        downloadBtn.style.background = 'linear-gradient(135deg, #00ff88, #00cc6a)';
+        
+        setTimeout(() => {
+            downloadBtn.innerHTML = originalText;
+            downloadBtn.style.background = '';
+            downloadBtn.style.pointerEvents = 'auto';
+        }, 2000);
+        
+        // 顯示成功通知
+        showNotification('文件下載完成！', 'success');
+    }, 1500);
+}
+
+// 顯示通知
+function showNotification(message, type = 'info') {
+    // 移除現有通知
+    const existingNotification = document.querySelector('.notification');
+    if (existingNotification) {
+        existingNotification.remove();
+    }
+    
+    const notification = document.createElement('div');
+    notification.className = 'notification';
+    
+    const colors = {
+        success: '#00ff88',
+        error: '#ff4757',
+        warning: '#ffaa00',
+        info: '#00d4ff'
+    };
+    
+    const icons = {
+        success: 'fa-check-circle',
+        error: 'fa-exclamation-circle',
+        warning: 'fa-exclamation-triangle',
+        info: 'fa-info-circle'
+    };
+    
+    notification.innerHTML = `
+        <div class="notification-content">
+            <i class="fas ${icons[type]}"></i>
+            <span>${message}</span>
+            <button class="notification-close">&times;</button>
+        </div>
+    `;
+    
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: rgba(26, 26, 46, 0.95);
+        border: 1px solid ${colors[type]};
+        color: #ffffff;
+        padding: 1rem 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        z-index: 10000;
+        transform: translateX(400px);
+        transition: transform 0.3s ease;
+        max-width: 400px;
+        backdrop-filter: blur(10px);
+    `;
+    
+    const content = notification.querySelector('.notification-content');
+    content.style.cssText = `
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    `;
+    
+    const icon = notification.querySelector('i');
+    icon.style.color = colors[type];
+    
+    const closeBtn = notification.querySelector('.notification-close');
+    closeBtn.style.cssText = `
+        background: none;
+        border: none;
+        color: #8892b0;
+        font-size: 1.5rem;
+        cursor: pointer;
+        margin-left: auto;
+        padding: 0;
+        line-height: 1;
+        transition: color 0.2s ease;
+    `;
+    
+    closeBtn.addEventListener('mouseenter', () => {
+        closeBtn.style.color = '#ffffff';
+    });
+    
+    closeBtn.addEventListener('mouseleave', () => {
+        closeBtn.style.color = '#8892b0';
+    });
+    
+    document.body.appendChild(notification);
+    
+    // 動畫顯示
+    setTimeout(() => {
+        notification.style.transform = 'translateX(0)';
+    }, 10);
+    
+    // 自動隱藏
+    setTimeout(() => {
+        hideNotification(notification);
+    }, 4000);
+    
+    // 點擊關閉
+    closeBtn.addEventListener('click', () => {
+        hideNotification(notification);
+    });
+}
+
+// 隱藏通知
+function hideNotification(notification) {
+    notification.style.transform = 'translateX(400px)';
+    setTimeout(() => {
+        if (notification.parentNode) {
+            notification.parentNode.removeChild(notification);
+        }
+    }, 300);
+}
+
+// 鍵盤事件處理
+document.addEventListener('keydown', function(e) {
+    // ESC 鍵關閉行動選單
+    if (e.key === 'Escape') {
+        closeMobileMenu();
+    }
+});
+
+// 窗口大小變更處理
+window.addEventListener('resize', function() {
+    // 如果窗口變大，關閉行動選單
+    if (window.innerWidth > 768) {
+        closeMobileMenu();
+    }
+});
+
+// 平滑滾動 Polyfill（舊瀏覽器支援）
+if (!window.CSS || !CSS.supports('scroll-behavior', 'smooth')) {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/gh/iamdustan/smoothscroll@master/SmoothScroll.min.js';
+    document.head.appendChild(script);
+}
+
+// 檢測瀏覽器支援性
+function checkBrowserSupport() {
+    const isModernBrowser = 'IntersectionObserver' in window && 
+                           'Promise' in window && 
+                           'fetch' in window;
+    
+    if (!isModernBrowser) {
+        console.warn('您的瀏覽器版本較舊，某些功能可能無法正常運作。建議更新至最新版本。');
+    }
+}
+
+// 性能優化：防抖函數
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+// 使用防抖優化滾動事件
+window.removeEventListener('scroll', handleScroll);
+window.addEventListener('scroll', debounce(handleScroll, 16), { passive: true });
+
+// 頁面載入完成後檢查瀏覽器支援
+window.addEventListener('load', checkBrowserSupport);
+
+// 預載入重要資源
+function preloadResources() {
+    const resources = [
+        '海報放置處.svg'
+    ];
+    
+    resources.forEach(resource => {
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.href = resource;
+        document.head.appendChild(link);
+    });
+}
+
+// 初始化預載入
+preloadResources();
+
+// 初始化事件監聽器
+function initEventListeners() {
+    // 漢堡選單切換
+    hamburger.addEventListener('click', toggleMobileMenu);
+    
+    // 導航連結點擊
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = link.getAttribute('href');
+            scrollToSection(targetId);
+            closeMobileMenu();
+        });
+    });
+    
+    // 滾動事件
+    window.addEventListener('scroll', handleScroll);
+    
+    // 返回頂部按鈕
+    backToTopBtn.addEventListener('click', scrollToTop);
+    
+    // 表單提交
+    registerForm.addEventListener('submit', handleFormSubmit);
+    
+    // 參賽類型變更
+    teamTypeSelect.addEventListener('change', toggleTeamMembers);
+    
+    // 平滑滾動到各區段的按鈕
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = link.getAttribute('href');
+            scrollToSection(targetId);
+        });
+    });
+}
+
+// 漢堡選單切換
+function toggleMobileMenu() {
+    hamburger.classList.toggle('active');
+    navMenu.classList.toggle('active');
+    
+    // 動畫效果
+    const spans = hamburger.querySelectorAll('span');
+    if (hamburger.classList.contains('active')) {
+        spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+        spans[1].style.opacity = '0';
+        spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+    } else {
+        spans[0].style.transform = 'none';
+        spans[1].style.opacity = '1';
+        spans[2].style.transform = 'none';
+    }
+}
+
+// 關閉行動選單
+function closeMobileMenu() {
+    hamburger.classList.remove('active');
+    navMenu.classList.remove('active');
+    
+    const spans = hamburger.querySelectorAll('span');
+    spans[0].style.transform = 'none';
+    spans[1].style.opacity = '1';
+    spans[2].style.transform = 'none';
+}
+
+// 滾動到指定區段
+function scrollToSection(targetId) {
+    const targetElement = document.querySelector(targetId);
+    if (targetElement) {
+        const offsetTop = targetElement.offsetTop - 70; // 考慮導航列高度
+        window.scrollTo({
+            top: offsetTop,
+            behavior: 'smooth'
+        });
+    }
+}
+
+// 處理滾動事件
+function handleScroll() {
+    // 導航列背景效果
+    const navbar = document.querySelector('.navbar');
+    if (window.scrollY > 50) {
+        navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+        navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.15)';
+    } else {
+        navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+        navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+    }
+    
+    // 返回頂部按鈕顯示/隱藏
+    if (window.scrollY > 300) {
+        backToTopBtn.classList.add('show');
+    } else {
+        backToTopBtn.classList.remove('show');
+    }
+    
+    // 視差滾動效果
+    const heroSection = document.querySelector('.hero');
+    if (heroSection) {
+        const scrolled = window.pageYOffset;
+        const parallax = scrolled * 0.5;
+        heroSection.style.transform = `translateY(${parallax}px)`;
+    }
+}
+
+// 返回頂部
+function scrollToTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+// 數字動畫
+function animateNumbers() {
+    const numbers = document.querySelectorAll('.stat-number');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const target = parseInt(entry.target.getAttribute('data-target'));
+                animateValue(entry.target, 0, target, 2000);
+                observer.unobserve(entry.target);
+            }
+        });
+    });
+    
+    numbers.forEach(number => {
+        observer.observe(number);
+    });
+}
+
+// 數值動畫函數
+function animateValue(element, start, end, duration) {
+    let startTimestamp = null;
+    const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        const current = Math.floor(progress * (end - start) + start);
+        
+        // 格式化數字顯示
+        if (end >= 1000) {
+            element.innerHTML = current.toLocaleString();
+        } else {
+            element.innerHTML = current;
+        }
+        
+        if (progress < 1) {
+            window.requestAnimationFrame(step);
+        }
+    };
+    window.requestAnimationFrame(step);
+}
+
+// 切換團隊成員欄位
+function toggleTeamMembers() {
+    const selectedType = teamTypeSelect.value;
+    const member2Input = document.getElementById('member2');
+    const member3Input = document.getElementById('member3');
+    
+    if (selectedType === 'team') {
+        teamMembersDiv.style.display = 'block';
+        // 淡入動畫
+        teamMembersDiv.style.opacity = '0';
+        teamMembersDiv.style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+            teamMembersDiv.style.transition = 'all 0.3s ease';
+            teamMembersDiv.style.opacity = '1';
+            teamMembersDiv.style.transform = 'translateY(0)';
+        }, 10);
+    } else {
+        teamMembersDiv.style.display = 'none';
+        // 清空團隊成員欄位
+        member2Input.value = '';
+        member3Input.value = '';
+    }
+}
+
+// 處理表單提交
+function handleFormSubmit(e) {
+    e.preventDefault();
+    
+    // 獲取表單資料
+    const formData = new FormData(registerForm);
+    const data = Object.fromEntries(formData);
+    
+    // 驗證表單
+    if (!validateForm(data)) {
+        return;
+    }
+    
+    // 顯示載入動畫
+    showLoadingAnimation();
+    
+    // 模擬提交過程
+    setTimeout(() => {
+        hideLoadingAnimation();
+        showSuccessMessage();
+        resetForm();
+    }, 2000);
+}
+
+// 表單驗證
+function validateForm(data) {
+    const requiredFields = ['teamType', 'teamName', 'leaderName', 'email', 'phone', 'school', 'experience'];
+    
+    for (let field of requiredFields) {
+        if (!data[field]) {
+            showErrorMessage(`請填寫${getFieldLabel(field)}`);
+            return false;
+        }
+    }
+    
+    // 驗證信箱格式
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(data.email)) {
+        showErrorMessage('請輸入有效的信箱地址');
+        return false;
+    }
+    
+    // 驗證電話格式
+    const phoneRegex = /^[0-9\-\+\(\)\s]+$/;
+    if (!phoneRegex.test(data.phone)) {
+        showErrorMessage('請輸入有效的電話號碼');
+        return false;
+    }
+    
+    // 檢查同意條款
+    if (!data.agree) {
+        showErrorMessage('請同意比賽條款與細則');
+        return false;
+    }
+    
+    return true;
+}
+
+// 獲取欄位標籤
+function getFieldLabel(field) {
+    const labels = {
+        'teamType': '參賽類型',
+        'teamName': '隊伍名稱',
+        'leaderName': '隊長姓名',
+        'email': '聯絡信箱',
+        'phone': '聯絡電話',
+        'school': '學校/公司',
+        'experience': '程式設計經驗'
+    };
+    return labels[field] || field;
+}
+
+// 顯示載入動畫
+function showLoadingAnimation() {
+    const submitBtn = registerForm.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 提交中...';
+    submitBtn.style.background = '#9ca3af';
+}
+
+// 隱藏載入動畫
+function hideLoadingAnimation() {
+    const submitBtn = registerForm.querySelector('button[type="submit"]');
+    
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = '提交報名';
+    submitBtn.style.background = '';
+}
+
+// 顯示成功訊息
+function showSuccessMessage() {
+    createNotification('報名成功！我們將盡快與您聯繫。', 'success');
+}
+
+// 顯示錯誤訊息
+function showErrorMessage(message) {
+    createNotification(message, 'error');
+}
+
+// 創建通知
+function createNotification(message, type) {
+    // 移除現有通知
+    const existingNotification = document.querySelector('.notification');
+    if (existingNotification) {
+        existingNotification.remove();
+    }
+    
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    notification.innerHTML = `
+        <div class="notification-content">
+            <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+            <span>${message}</span>
+            <button class="notification-close">&times;</button>
+        </div>
+    `;
+    
+    // 添加樣式
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: ${type === 'success' ? '#48bb78' : '#f56565'};
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        z-index: 10000;
+        transform: translateX(400px);
+        transition: transform 0.3s ease;
+        max-width: 400px;
+    `;
+    
+    const content = notification.querySelector('.notification-content');
+    content.style.cssText = `
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    `;
+    
+    const closeBtn = notification.querySelector('.notification-close');
+    closeBtn.style.cssText = `
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        margin-left: auto;
+        padding: 0;
+        line-height: 1;
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // 動畫顯示
+    setTimeout(() => {
+        notification.style.transform = 'translateX(0)';
+    }, 10);
+    
+    // 自動隱藏
+    setTimeout(() => {
+        hideNotification(notification);
+    }, 5000);
+    
+    // 點擊關閉
+    closeBtn.addEventListener('click', () => {
+        hideNotification(notification);
+    });
+}
+
+// 隱藏通知
+function hideNotification(notification) {
+    notification.style.transform = 'translateX(400px)';
+    setTimeout(() => {
+        if (notification.parentNode) {
+            notification.parentNode.removeChild(notification);
+        }
+    }, 300);
+}
+
+// 重置表單
+function resetForm() {
+    registerForm.reset();
+    teamMembersDiv.style.display = 'none';
+}
+
+// 初始化動畫
+function initAnimations() {
+    // 淡入動畫觀察器
+    const fadeInObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, {
+        threshold: 0.1
+    });
+    
+    // 為需要動畫的元素添加觀察
+    const animatedElements = document.querySelectorAll('.feature, .timeline-item, .prize-card');
+    animatedElements.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        fadeInObserver.observe(el);
+    });
+}
+
+// 鍵盤事件處理
+document.addEventListener('keydown', function(e) {
+    // ESC 鍵關閉行動選單
+    if (e.key === 'Escape') {
+        closeMobileMenu();
+    }
+});
+
+// 窗口大小變更處理
+window.addEventListener('resize', function() {
+    // 如果窗口變大，關閉行動選單
+    if (window.innerWidth > 768) {
+        closeMobileMenu();
+    }
+});
+
+// 平滑滾動 Polyfill（舊瀏覽器支援）
+if (!window.CSS || !CSS.supports('scroll-behavior', 'smooth')) {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/gh/iamdustan/smoothscroll@master/SmoothScroll.min.js';
+    document.head.appendChild(script);
+}
+
+// 檢測瀏覽器支援性
+function checkBrowserSupport() {
+    const isModernBrowser = 'IntersectionObserver' in window && 
+                           'Promise' in window && 
+                           'fetch' in window;
+    
+    if (!isModernBrowser) {
+        console.warn('您的瀏覽器版本較舊，某些功能可能無法正常運作。建議更新至最新版本。');
+    }
+}
+
+// 性能優化：防抖函數
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+// 使用防抖優化滾動事件
+const debouncedHandleScroll = debounce(handleScroll, 16); // 約60fps
+window.removeEventListener('scroll', handleScroll);
+window.addEventListener('scroll', debouncedHandleScroll, { passive: true });
+
+// 頁面載入完成後檢查瀏覽器支援
+window.addEventListener('load', checkBrowserSupport);
+
+</script>
+</body>
+</html>
+                       
